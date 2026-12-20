@@ -1,0 +1,12 @@
+{
+  "name": "edge-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An honest, interactive casino math lab for blackjack, roulette, poker, craps and slots.",
+  "scripts": {
+    "start": "bun run server.ts",
+    "dev": "bun run server.ts",
+    "test": "bun test"
+  }
+}

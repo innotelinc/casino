@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edge Lab — Casino math you can use</title>
+  <meta name="description" content="An honest, interactive casino math lab for blackjack, roulette, poker, craps and slots. Practice optimal play, test betting systems and see where skill matters.">
+  <meta name="theme-color" content="#071711">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-view="overview">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/overview" aria-label="Edge Lab home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-name">EDGE<span>/</span>LAB</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="#/overview" data-route="overview">Overview</a>
+        <a class="nav-link" href="#/blackjack" data-route="blackjack">Blackjack</a>
+        <a class="nav-link" href="#/roulette" data-route="roulette">Roulette</a>
+        <a class="nav-link" href="#/poker" data-route="poker">Poker</a>
+        <a class="nav-link" href="#/craps" data-route="craps">Craps</a>
+        <a class="nav-link" href="#/slots" data-route="slots">Slots</a>
+      </nav>
+      <div class="header-right">
+        <span class="header-badge"><span class="badge-dot"></span>No real money</span>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================= OVERVIEW ============================= -->
+    <section class="view" id="view-overview" aria-labelledby="home-title">
+      <div class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span>Casino math lab · Est. for the curious</p>
+          <h1 id="home-title">Beat the odds you can.<br><em>Respect the ones you can’t.</em></h1>
+          <p class="lead">An interactive lab for blackjack, roulette, poker, craps and slots. Practice optimal play, test the systems for yourself, and see exactly where skill changes the outcome — and where it cannot.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#/blackjack">Start with blackjack <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#games" id="explore-link">Explore the five labs</a>
+          </div>
+          <ul class="hero-trust" aria-label="What this lab is">
+            <li>No sign-up</li>
+            <li>No real money</li>
+            <li>No guaranteed wins</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+
+          <div class="playing-card card-a">
+            <div class="card-corner"><b>A</b><span>♠</span></div>
+            <div class="card-center">♠</div>
+            <div class="card-corner bottom"><b>A</b><span>♠</span></div>
+          </div>
+          <div class="playing-card card-b red">
+            <div class="card-corner"><b>K</b><span>♥</span></div>
+            <div class="card-center">♥</div>
+            <div class="card-corner bottom"><b>K</b><span>♥</span></div>
+          </div>
+          <div class="playing-card card-c red">
+            <div class="card-corner"><b>Q</b><span>♦</span></div>
+            <div class="card-center">♦</div>
+            <div class="card-corner bottom"><b>Q</b><span>♦</span></div>
+          </div>
+
+          <div class="chip-stack">
+            <span class="casino-chip chip-ink"></span>
+            <span class="casino-chip chip-red"></span>
+            <span class="casino-chip chip-gold"></span>
+            <span class="casino-chip chip-ink"></span>
+          </div>
+
+          <div class="float-chip float-one"><span>Blackjack · basic strategy</span><strong>−0.5%</strong></div>
+          <div class="float-chip float-two"><span>European roulette</span><strong>−2.70%</strong></div>
+          <div class="float-chip float-three"><span>Skill can change</span><strong>the price</strong></div>
+        </div>
+      </div>
+
+      <section class="reality container" id="reality" aria-labelledby="reality-title">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">The reality check</p>
+            <h2 id="reality-title">There is no sure win.<br><em>There is a smarter way to play.</em></h2>
+          </div>
+          <p class="section-copy">Every casino game has a built-in house edge. The only honest questions are how large it is, whether skill can shrink it, and how much variance you can stomach along the way.</p>
+        </div>
+        <div class="edge-stats">
+          <article class="edge-stat">
+            <span class="stat-game">Blackjack</span>
+            <strong>−0.5%</strong>
+            <p>House edge with basic strategy under good rules.</p>
+            <div class="edge-meter"><span style="width:7%"></span></div>
+          </article>
+          <article class="edge-stat">
+            <span class="stat-game">European roulette</span>
+            <strong>−2.70%</strong>
+            <p>On every standard bet. Single-zero wheel.</p>
+            <div class="edge-meter"><span style="width:27%"></span></div>
+          </article>
+          <article class="edge-stat">
+            <span class="stat-game">Craps · pass line</span>
+            <strong>−1.41%</strong>
+            <p>Before odds. Adding free odds lowers the blended edge.</p>
+            <div class="edge-meter"><span style="width:14%"></span></div>
+          </article>
+          <article class="edge-stat">
+            <span class="stat-game">Slots · 96% RTP</span>
+            <strong>−4.0%</strong>
+            <p>No decisions change the long-run return.</p>
+            <div class="edge-meter"><span style="width:40%"></span></div>
+          </article>
+        </div>
+        <p class="fine-print">House edge is the expected loss per dollar wagered over many plays. It is a long-run average, not a forecast for one night.</p>
+      </section>
+
+      <section class="levers container" aria-labelledby="levers-title">
+        <div class="section-heading">
+          <p class="eyebrow">What you actually control</p>
+          <h2 id="levers-title">Four levers that matter.</h2>
+        </div>
+        <div class="lever-grid">
+          <article class="lever">
+            <span class="lever-num">01</span>
+            <h3>Pick the cheaper game</h3>
+            <p>Rules and bet choice matter. Blackjack with basic strategy and craps with odds cost far less than slots or a double-zero wheel.</p>
+          </article>
+          <article class="lever">
+            <span class="lever-num">02</span>
+            <h3>Size bets to your bankroll</h3>
+            <p>A bigger bet does not change the edge. It only speeds up how fast variance finds you.</p>
+          </article>
+          <article class="lever">
+            <span class="lever-num">03</span>
+            <h3>Expect swings</h3>
+            <p>Even a good night is mostly luck. Short sessions swing hard. The edge shows up only over many hands.</p>
+          </article>
+          <article class="lever">
+            <span class="lever-num">04</span>
+            <h3>Set a loss limit</h3>
+            <p>Decide what you are willing to pay for entertainment before you play. A limit protects your bankroll, not your expected value.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="games container" id="games" aria-labelledby="games-title">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">The five labs</p>
+            <h2 id="games-title">Five games.<br><em>Five different edges.</em></h2>
+          </div>
+          <p class="section-copy">Each lab is a hands-on table: make decisions, run simulations, and watch the math play out. Start anywhere. The house edge badge tells you how expensive the game is before you sit down.</p>
+        </div>
+
+        <div class="game-grid">
+          <a class="game-card" href="#/blackjack" style="--accent:#e9b949; --accent-soft:rgba(233,185,73,.16)">
+            <div class="game-card-top"><span>01 · Blackjack</span><span class="skill-tag">Skill · High</span></div>
+            <div class="game-suit" aria-hidden="true">♠</div>
+            <h3>Blackjack</h3>
+            <p>Lowest edge in the house — if you know the chart. Train basic strategy hand by hand.</p>
+            <div class="game-card-foot"><span>House edge <b>≈ 0.5%</b></span><span class="arrow" aria-hidden="true">→</span></div>
+          </a>
+
+          <a class="game-card" href="#/roulette" style="--accent:#ef6a5e; --accent-soft:rgba(239,106,94,.16)">
+            <div class="game-card-top"><span>02 · Roulette</span><span class="skill-tag">Skill · None</span></div>
+            <div class="game-suit" aria-hidden="true">◉</div>
+            <h3>Roulette</h3>
+            <p>A pure game of chance. The wheel has no memory, no matter what the system seller says.</p>
+            <div class="game-card-foot"><span>House edge <b>2.70% / 5.26%</b></span><span class="arrow" aria-hidden="true">→</span></div>
+          </a>
+
+          <a class="game-card" href="#/poker" style="--accent:#69d8a7; --accent-soft:rgba(105,216,167,.16)">
+            <div class="game-card-top"><span>03 · Poker</span><span class="skill-tag">Skill · Very high</span></div>
+            <div class="game-suit" aria-hidden="true">♣</div>
+            <h3>Poker</h3>
+            <p>You play the odds and your opponents, not the house. Drill pot odds until calls become obvious.</p>
+            <div class="game-card-foot"><span>Edge <b>Skill-driven</b></span><span class="arrow" aria-hidden="true">→</span></div>
+          </a>
+
+          <a class="game-card" href="#/craps" style="--accent:#8fb7ff; --accent-soft:rgba(143,183,255,.16)">
+            <div class="game-card-top"><span>04 · Craps</span><span class="skill-tag">Skill · Low</span></div>
+            <div class="game-suit" aria-hidden="true">⚄</div>
+            <h3>Craps</h3>
+            <p>One good bet can shrink the edge. Most bets on the table cannot. Learn which is which.</p>
+            <div class="game-card-foot"><span>House edge <b>1.41% → lower</b></span><span class="arrow" aria-hidden="true">→</span></div>
+          </a>
+
+          <a class="game-card" href="#/slots" style="--accent:#d59cff; --accent-soft:rgba(213,156,255,.16)">
+            <div class="game-card-top"><span>05 · Slots</span><span class="skill-tag">Skill · None</span></div>
+            <div class="game-suit" aria-hidden="true">★</div>
+            <h3>Slots</h3>
+            <p>No strategy changes the reels. RTP and volatility set the math. See how both behave.</p>
+            <div class="game-card-foot"><span>RTP <b>90% – 96%</b></span><span class="arrow" aria-hidden="true">→</span></div>
+          </a>
+
+          <article class="game-card game-card-note">
+            <div class="game-card-top"><span>The one rule</span><span class="skill-tag skill-tag-gold">Read first</span></div>
+            <div class="game-suit" aria-hidden="true">✦</div>
+            <h3>Never bet money you need.</h3>
+            <p>Smart play lowers the price of entertainment. It does not turn a negative-expectation game into a paycheck.</p>
+            <div class="game-card-foot"><a href="#/blackjack" class="inline-link">Begin with the lowest edge <span aria-hidden="true">→</span></a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing container">
+        <div class="closing-card">
+          <div>
+            <p class="eyebrow">Play the player’s game</p>
+            <h2>Leave the table a little sharper<br><em>than you sat down.</em></h2>
+          </div>
+          <div class="closing-actions">
+            <p>You cannot control the cards, the wheel or the reels. You can control which bets you make, how much you risk, and whether you know the math.</p>
+            <a class="btn btn-gold" href="#/blackjack">Open the blackjack trainer <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================= BLACKJACK ============================= -->
+    <section class="view" id="view-blackjack" aria-labelledby="bj-title">
+      <div class="container lab-shell">
+        <div class="lab-head">
+          <div>
+            <a class="back-link" href="#/overview"><span aria-hidden="true">←</span> All labs</a>
+            <p class="eyebrow">Lab 01 · Skill game</p>
+            <h1 id="bj-title">Blackjack</h1>
+            <p class="lab-lead">The lowest edge in the house — if you play the chart. Train basic strategy until the right move becomes reflex.</p>
+          </div>
+          <div class="lab-facts">
+            <div class="fact"><span>House edge</span><strong>≈ 0.5%</strong><small>with basic strategy</small></div>
+            <div class="fact"><span>Table rules</span><strong>6 decks</strong><small>S17 · DAS · 3:2</small></div>
+          </div>
+        </div>
+
+        <div class="lab-grid lab-grid-wide">
+          <div class="panel table-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">Basic strategy trainer</span>
+                <h2>Make the call. Get the grade.</h2>
+              </div>
+              <button class="btn btn-small btn-ghost" id="bj-reset" type="button">Reset session</button>
+            </div>
+
+            <div class="stat-strip">
+              <div><span>Decision accuracy</span><strong id="bj-accuracy">—</strong></div>
+              <div><span>Correct streak</span><strong id="bj-streak">0</strong></div>
+              <div><span>Hands played</span><strong id="bj-hands">0</strong></div>
+              <div><span>Session P/L</span><strong id="bj-pnl">$0</strong></div>
+            </div>
+
+            <div class="felt" id="bj-felt">
+              <div class="felt-rule"><span>Blackjack pays 3:2</span><span>Dealer stands on soft 17</span><span>Double after split</span></div>
+              <div class="hand-zone">
+                <div class="zone-head"><span>Dealer</span><span class="total-pill" id="bj-dealer-total">—</span></div>
+                <div class="cards" id="bj-dealer-cards" aria-live="polite"></div>
+              </div>
+              <div class="felt-message" id="bj-message" aria-live="polite">Dealing…</div>
+              <div class="player-hands" id="bj-player-hands"></div>
+            </div>
+
+            <div class="action-row" id="bj-actions">
+              <button class="action-btn" type="button" data-action="hit"><kbd>H</kbd><span>Hit</span></button>
+              <button class="action-btn" type="button" data-action="stand"><kbd>S</kbd><span>Stand</span></button>
+              <button class="action-btn" type="button" data-action="double"><kbd>D</kbd><span>Double</span></button>
+              <button class="action-btn" type="button" data-action="split"><kbd>P</kbd><span>Split</span></button>
+            </div>
+            <div class="feedback" id="bj-feedback" aria-live="polite">The chart on the right is your coach. Make a call.</div>
+            <div class="table-footer">
+              <button class="btn btn-gold" id="bj-deal" type="button">Deal a hand</button>
+              <span class="tiny-note">Virtual bankroll $1,000 · Base bet $10 · No insurance, no surrender</span>
+            </div>
+          </div>
+
+          <aside class="panel side-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">The chart</span>
+                <h2>Basic strategy, decoded</h2>
+              </div>
+            </div>
+            <p class="panel-copy">Find your hand against the dealer’s upcard. The cell for the current hand gets a gold ring.</p>
+            <div class="chart-tabs" role="tablist" aria-label="Strategy chart type">
+              <button class="chart-tab active" type="button" role="tab" aria-selected="true" data-chart="hard">Hard totals</button>
+              <button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart="soft">Soft totals</button>
+              <button class="chart-tab" type="button" role="tab" aria-selected="false" data-chart="pairs">Pairs</button>
+            </div>
+            <div class="strategy-wrap" id="bj-chart-wrap"></div>
+            <div class="legend" aria-label="Chart legend">
+              <span><i class="leg leg-h"></i>Hit</span>
+              <span><i class="leg leg-s"></i>Stand</span>
+              <span><i class="leg leg-d"></i>Double</span>
+              <span><i class="leg leg-p"></i>Split</span>
+            </div>
+            <div class="note-card">
+              <strong>Why it works — and what it cannot do</strong>
+              <p>Basic strategy cuts the house edge to roughly half a percent under these rules. It does not make you a favorite. It simply makes each decision the least costly one.</p>
+            </div>
+            <ul class="check-list">
+              <li>Dealer peeks for blackjack on ace and ten upcards.</li>
+              <li>Double is allowed on any first two cards, including after a split.</li>
+              <li>Split aces get one card each. Re-splitting is capped at four hands.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= ROULETTE ============================= -->
+    <section class="view" id="view-roulette" aria-labelledby="rl-title">
+      <div class="container lab-shell">
+        <div class="lab-head">
+          <div>
+            <a class="back-link" href="#/overview"><span aria-hidden="true">←</span> All labs</a>
+            <p class="eyebrow">Lab 02 · Game of chance</p>
+            <h1 id="rl-title">Roulette</h1>
+            <p class="lab-lead">The wheel has no memory. Learn why every bet has the same edge — and why betting systems only rearrange the risk.</p>
+          </div>
+          <div class="lab-facts">
+            <div class="fact"><span>House edge</span><strong id="rl-edge-badge">2.70%</strong><small id="rl-edge-badge-note">European · single zero</small></div>
+            <div class="fact"><span>Skill factor</span><strong>None</strong><small>No bet changes the wheel</small></div>
+          </div>
+        </div>
+
+        <div class="lab-grid lab-grid-wide">
+          <div class="panel table-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">Wheel &amp; bets</span>
+                <h2>Spin it yourself</h2>
+              </div>
+              <button class="btn btn-small btn-ghost" id="rl-reset" type="button">Reset bankroll</button>
+            </div>
+
+            <div class="stat-strip">
+              <div><span>Session bankroll</span><strong id="rl-bankroll">$1,000</strong></div>
+              <div><span>Session P/L</span><strong id="rl-pnl">$0</strong></div>
+              <div><span>Spins</span><strong id="rl-spins">0</strong></div>
+              <div><span>Last result</span><strong id="rl-last">—</strong></div>
+            </div>
+
+            <div class="roulette-layout">
+              <div class="wheel-stage">
+                <div class="wheel-pointer" aria-hidden="true"></div>
+                <div class="wheel-holder" id="rl-wheel"></div>
+                <div class="wheel-center" aria-hidden="true"><span>EDGE<br>LAB</span></div>
+              </div>
+              <div class="roulette-controls">
+                <div class="control-row two-col">
+                  <label class="field">
+                    <span>Wheel</span>
+                    <select id="rl-wheel-type">
+                      <option value="european">European · single zero</option>
+                      <option value="american">American · double zero</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Bet type</span>
+                    <select id="rl-bet-type">
+                      <option value="red">Red</option>
+                      <option value="black">Black</option>
+                      <option value="odd">Odd</option>
+                      <option value="even">Even</option>
+                      <option value="low">1 – 18</option>
+                      <option value="high">19 – 36</option>
+                      <option value="dozen1">1st dozen · 1–12</option>
+                      <option value="dozen2">2nd dozen · 13–24</option>
+                      <option value="dozen3">3rd dozen · 25–36</option>
+                      <option value="col1">Column 1 · 1,4,…,34</option>
+                      <option value="col2">Column 2 · 2,5,…,35</option>
+                      <option value="col3">Column 3 · 3,6,…,36</option>
+                      <option value="straight">Single number · pays 35:1</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="control-row two-col">
+                  <label class="field" id="rl-number-field" hidden>
+                    <span>Number</span>
+                    <select id="rl-number"></select>
+                  </label>
+                  <div class="field">
+                    <span>Stake</span>
+                    <div class="chip-options" id="rl-chips" role="group" aria-label="Stake">
+                      <button type="button" class="chip-option" data-chip="5">$5</button>
+                      <button type="button" class="chip-option active" data-chip="10">$10</button>
+                      <button type="button" class="chip-option" data-chip="25">$25</button>
+                      <button type="button" class="chip-option" data-chip="50">$50</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="bet-summary" id="rl-bet-summary">$10 on Red · pays 1:1</div>
+                <button class="btn btn-gold btn-wide" id="rl-spin" type="button">Spin the wheel <span aria-hidden="true">→</span></button>
+                <p class="tiny-note">Virtual bankroll only. Every pocket is equally likely on every spin.</p>
+              </div>
+            </div>
+
+            <div class="history-wrap">
+              <span class="history-label">Recent numbers</span>
+              <div class="history-beads" id="rl-history"><span class="history-empty">No spins yet</span></div>
+            </div>
+          </div>
+
+          <aside class="panel side-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">System tester</span>
+                <h2>Can a betting system beat the wheel?</h2>
+              </div>
+            </div>
+            <p class="panel-copy">Run the same wheel with a flat bet, Martingale or Fibonacci progression. The edge stays fixed. Only the shape of the risk changes.</p>
+            <div class="control-row two-col">
+              <label class="field">
+                <span>System</span>
+                <select id="rs-system">
+                  <option value="flat">Flat betting</option>
+                  <option value="martingale">Martingale · double after loss</option>
+                  <option value="fibonacci">Fibonacci · step after loss</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Spins</span>
+                <select id="rs-spins">
+                  <option value="100">100</option>
+                  <option value="300" selected>300</option>
+                  <option value="500">500</option>
+                </select>
+              </label>
+            </div>
+            <div class="control-row three-col">
+              <label class="field">
+                <span>Bankroll</span>
+                <input id="rs-bankroll" type="number" min="100" max="100000" step="50" value="1000" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span>Base bet</span>
+                <input id="rs-base" type="number" min="1" max="500" step="1" value="10" inputmode="numeric">
+              </label>
+              <label class="field">
+                <span>Table max</span>
+                <input id="rs-max" type="number" min="10" max="100000" step="10" value="500" inputmode="numeric">
+              </label>
+            </div>
+            <p class="tiny-note">The simulation uses the bet type selected on the left. Systems bet more after losses; if the next stake is above the table max, it is capped there.</p>
+            <button class="btn btn-gold btn-wide" id="rs-run" type="button">Run the simulation</button>
+            <div id="rs-results" class="sim-results" aria-live="polite"></div>
+            <div class="note-card">
+              <strong>What the math says</strong>
+              <p>On a single-zero wheel every standard bet returns <b>36/37</b> of its stake on average — a 2.70% edge. On a double-zero wheel it is <b>36/38</b> on all standard bets, or 5.26%. A progression changes bet sizes, not those probabilities.</p>
+            </div>
+            <div class="mini-table" role="table" aria-label="Roulette house edge by wheel">
+              <div role="row" class="mini-row mini-head"><span role="columnheader">Wheel</span><span role="columnheader">Pockets</span><span role="columnheader">Edge</span></div>
+              <div role="row" class="mini-row"><span role="cell">European</span><span role="cell">37</span><span role="cell">2.70%</span></div>
+              <div role="row" class="mini-row"><span role="cell">American</span><span role="cell">38</span><span role="cell">5.26%<sup>†</sup></span></div>
+            </div>
+            <p class="tiny-note">† The American five-number bet (0, 00, 1, 2, 3) is worse, at 7.89%. It is not offered here.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= POKER ============================= -->
+    <section class="view" id="view-poker" aria-labelledby="pk-title">
+      <div class="container lab-shell">
+        <div class="lab-head">
+          <div>
+            <a class="back-link" href="#/overview"><span aria-hidden="true">←</span> All labs</a>
+            <p class="eyebrow">Lab 03 · Skill game</p>
+            <h1 id="pk-title">Poker</h1>
+            <p class="lab-lead">Poker is the one game here where a skilled player can hold a positive expectation. Start with the most repeatable edge: pot odds.</p>
+          </div>
+          <div class="lab-facts">
+            <div class="fact"><span>Edge</span><strong>Skill-driven</strong><small>Usually against other players</small></div>
+            <div class="fact"><span>Core skill</span><strong>Pot odds</strong><small>Compare equity with price</small></div>
+          </div>
+        </div>
+
+        <div class="lab-grid lab-grid-wide">
+          <div class="panel table-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">Pot odds drill</span>
+                <h2>Call or fold?</h2>
+              </div>
+              <button class="btn btn-small btn-ghost" id="pk-new" type="button">New hand</button>
+            </div>
+
+            <div class="stat-strip">
+              <div><span>Correct calls</span><strong id="pk-score">0 / 0</strong></div>
+              <div><span>Accuracy</span><strong id="pk-accuracy">—</strong></div>
+              <div><span>Streak</span><strong id="pk-streak">0</strong></div>
+              <div><span>Best streak</span><strong id="pk-best">0</strong></div>
+            </div>
+
+            <div class="poker-table" id="pk-table">
+              <div class="poker-meta">
+                <span class="round-tag" id="pk-street">Flop</span>
+                <span class="tiny-note" id="pk-cards-left">2 cards to come</span>
+              </div>
+              <div class="poker-board" id="pk-board" aria-label="Board cards"></div>
+              <div class="poker-hand-row">
+                <div>
+                  <span class="hand-label">Your hand</span>
+                  <div class="poker-hole" id="pk-hole" aria-label="Your hole cards"></div>
+                </div>
+                <div class="draw-note">
+                  <span class="hand-label">Your draw</span>
+                  <strong id="pk-draw-name">Flush draw</strong>
+                  <p id="pk-draw-detail">Any heart makes your flush.</p>
+                </div>
+              </div>
+              <div class="pot-line">
+                <div><span>Pot before the bet</span><strong id="pk-pot">$80</strong></div>
+                <div class="vs-dot" aria-hidden="true">+</div>
+                <div><span>Villain bets</span><strong id="pk-bet">$40</strong></div>
+                <div class="vs-dot" aria-hidden="true">=</div>
+                <div><span>You must call</span><strong id="pk-call">$40</strong></div>
+              </div>
+            </div>
+
+            <div class="decision-row" id="pk-decisions">
+              <button class="decision-btn decision-call" type="button" data-decision="call"><span class="decision-icon" aria-hidden="true">↗</span><span><b>Call</b><small>Pay the price</small></span></button>
+              <button class="decision-btn decision-fold" type="button" data-decision="fold"><span class="decision-icon" aria-hidden="true">↘</span><span><b>Fold</b><small>Give up the pot</small></span></button>
+            </div>
+
+            <div class="poker-feedback" id="pk-feedback" aria-live="polite">Count your clean outs, estimate your equity, then compare it with the price.</div>
+            <div class="explain-box" id="pk-explain" hidden></div>
+            <div class="table-footer">
+              <button class="btn btn-gold" id="pk-next" type="button" disabled>Next hand <span aria-hidden="true">→</span></button>
+              <span class="tiny-note" id="pk-scenario-note">Cash game · No implied odds · No rake in this drill</span>
+            </div>
+          </div>
+
+          <aside class="panel side-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">The method</span>
+                <h2>Two numbers decide the call.</h2>
+              </div>
+            </div>
+            <div class="method-step">
+              <span class="method-num">1</span>
+              <div>
+                <h3>Estimate your equity</h3>
+                <p>Equity is your chance to win the pot by the river. Use the quick 4–2 rule, or the exact formula:</p>
+                <div class="formula" id="pk-formula-equity">Flop, N outs: 1 − C(47−N, 2) ÷ C(47, 2)</div>
+              </div>
+            </div>
+            <div class="method-step">
+              <span class="method-num">2</span>
+              <div>
+                <h3>Find the break-even equity</h3>
+                <p>You call <b>B</b> to win a final pot of <b>P + 2B</b>, where <b>P</b> is the pot before the bet.</p>
+                <div class="formula">Break-even equity = B ÷ (P + 2B)</div>
+              </div>
+            </div>
+            <div class="method-step">
+              <span class="method-num">3</span>
+              <div>
+                <h3>Compare</h3>
+                <p>If your equity is higher than the break-even number, calling has positive expected value. If it is lower, fold.</p>
+                <div class="formula">EV(call) = equity × (P + 2B) − B</div>
+              </div>
+            </div>
+            <div class="quick-rules">
+              <strong>The 4–2 rule</strong>
+              <div><span>Flop · 2 cards to come</span><b>Outs × 4 ≈ equity</b></div>
+              <div><span>Turn · 1 card to come</span><b>Outs × 2 ≈ equity</b></div>
+              <p>It is a fast estimate, not exact. It overstates big draws slightly; the worked solution uses exact combinations.</p>
+            </div>
+            <div class="note-card">
+              <strong>Where the edge really comes from</strong>
+              <p>Against other players, profit comes from better decisions over many hands. Against the house, rake and variance still bite. Pot odds keep you from paying too much for a draw; they are a foundation, not a complete strategy.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CRAPS ============================= -->
+    <section class="view" id="view-craps" aria-labelledby="cr-title">
+      <div class="container lab-shell">
+        <div class="lab-head">
+          <div>
+            <a class="back-link" href="#/overview"><span aria-hidden="true">←</span> All labs</a>
+            <p class="eyebrow">Lab 04 · One good bet</p>
+            <h1 id="cr-title">Craps</h1>
+            <p class="lab-lead">The pass line is one of the best bets on a casino floor. Free odds make it better. See how the math works, roll by roll.</p>
+          </div>
+          <div class="lab-facts">
+            <div class="fact"><span>Pass line edge</span><strong>1.41%</strong><small>before odds</small></div>
+            <div class="fact"><span>Odds bet edge</span><strong>0.00%</strong><small>paid at true odds</small></div>
+          </div>
+        </div>
+
+        <div class="lab-grid lab-grid-wide">
+          <div class="panel table-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">Pass line table</span>
+                <h2>Roll the dice. Watch the edge move.</h2>
+              </div>
+              <button class="btn btn-small btn-ghost" id="cr-reset" type="button">Reset session</button>
+            </div>
+
+            <div class="stat-strip">
+              <div><span>Session bankroll</span><strong id="cr-bankroll">$1,000</strong></div>
+              <div><span>Session P/L</span><strong id="cr-pnl">$0</strong></div>
+              <div><span>Rolls</span><strong id="cr-rolls">0</strong></div>
+              <div><span>Points made</span><strong id="cr-points">0</strong></div>
+            </div>
+
+            <div class="craps-layout">
+              <div class="craps-table-area">
+                <div class="craps-table-felt">
+                  <div class="craps-row-zone">
+                    <div class="puck" id="cr-puck"><span>OFF</span></div>
+                    <div class="craps-bets">
+                      <div class="craps-bet">
+                        <span>Pass line</span>
+                        <strong id="cr-pass-bet">$10</strong>
+                      </div>
+                      <div class="craps-bet">
+                        <span>Free odds</span>
+                        <strong id="cr-odds-bet">$0</strong>
+                      </div>
+                    </div>
+                    <div class="point-label">
+                      <span>Point</span>
+                      <strong id="cr-point">—</strong>
+                    </div>
+                  </div>
+                  <div class="dice-area">
+                    <div class="die" id="cr-die-1" role="img" aria-label="First die">—</div>
+                    <div class="die" id="cr-die-2" role="img" aria-label="Second die">—</div>
+                  </div>
+                  <div class="dice-total" id="cr-dice-total" aria-live="polite">Roll to start a come-out.</div>
+                </div>
+                <div class="craps-result" id="cr-result" aria-live="polite">Place your pass line bet and roll.</div>
+              </div>
+
+              <div class="craps-controls">
+                <label class="field">
+                  <span>Odds behind the pass line</span>
+                  <select id="cr-odds-mode">
+                    <option value="none">No odds</option>
+                    <option value="1">1x odds</option>
+                    <option value="2">2x odds</option>
+                    <option value="345" selected>3-4-5x odds</option>
+                    <option value="5">5x odds</option>
+                    <option value="10">10x odds</option>
+                  </select>
+                </label>
+                <div class="edge-readout">
+                  <span>Blended house edge</span>
+                  <strong id="cr-blended-edge">0.37%</strong>
+                  <small id="cr-edge-note">Pass line + 3-4-5x odds · per dollar wagered</small>
+                </div>
+                <button class="btn btn-gold btn-wide" id="cr-roll" type="button">Roll the dice <span aria-hidden="true">→</span></button>
+                <p class="tiny-note">Pass line bet: $10 every come-out. Odds are placed automatically when a point is set. True odds: 4/10 pay 2:1 · 5/9 pay 3:2 · 6/8 pay 6:5.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel side-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">Bet menu</span>
+                <h2>Where the edge hides</h2>
+              </div>
+            </div>
+            <p class="panel-copy">House edge per bet. Smaller is cheaper. Only the pass line and odds are recommended here.</p>
+            <div class="bet-list">
+              <div class="bet-item best">
+                <div><strong>Pass line + 10x odds</strong><span>0.18%</span></div>
+                <p>Same 1.41% loss on the flat bet, spread over far more money at risk.</p>
+                <div class="bet-bar"><span style="width:4%"></span></div>
+              </div>
+              <div class="bet-item best">
+                <div><strong>Pass line + 3-4-5x odds</strong><span>0.37%</span></div>
+                <p>The common casino standard. Good rules, lower blended edge.</p>
+                <div class="bet-bar"><span style="width:6%"></span></div>
+              </div>
+              <div class="bet-item">
+                <div><strong>Pass line + 1x odds</strong><span>0.85%</span></div>
+                <p>Already better than most bets on the floor.</p>
+                <div class="bet-bar"><span style="width:14%"></span></div>
+              </div>
+              <div class="bet-item">
+                <div><strong>Pass line, no odds</strong><span>1.41%</span></div>
+                <p>A solid flat bet. Odds are optional, not required.</p>
+                <div class="bet-bar"><span style="width:24%"></span></div>
+              </div>
+              <div class="bet-item">
+                <div><strong>Place 6 or 8</strong><span>1.52%</span></div>
+                <p>Pays 7:6. Slightly worse than a pass line bet.</p>
+                <div class="bet-bar"><span style="width:26%"></span></div>
+              </div>
+              <div class="bet-item warn">
+                <div><strong>Field</strong><span>5.56%</span></div>
+                <p>One-roll bet. Fast and expensive.</p>
+                <div class="bet-bar"><span style="width:93%"></span></div>
+              </div>
+              <div class="bet-item warn">
+                <div><strong>Any 7</strong><span>16.67%</span></div>
+                <p>Pays 4:1, hits once in six rolls. The worst common bet.</p>
+                <div class="bet-bar"><span style="width:100%"></span></div>
+              </div>
+            </div>
+            <div class="note-card">
+              <strong>Why odds are different</strong>
+              <p>The odds bet pays true mathematical odds: 2:1 on 4 or 10, 3:2 on 5 or 9, 6:5 on 6 or 8. It has no house edge. It lowers the blended percentage, but it also adds variance because more money is on the table.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= SLOTS ============================= -->
+    <section class="view" id="view-slots" aria-labelledby="sl-title">
+      <div class="container lab-shell">
+        <div class="lab-head">
+          <div>
+            <a class="back-link" href="#/overview"><span aria-hidden="true">←</span> All labs</a>
+            <p class="eyebrow">Lab 05 · Game of chance</p>
+            <h1 id="sl-title">Slots</h1>
+            <p class="lab-lead">No strategy changes the reels. RTP sets the long-run return, volatility decides how wild the ride feels. Try to spot the difference.</p>
+          </div>
+          <div class="lab-facts">
+            <div class="fact"><span>Machine RTP</span><strong id="sl-rtp-badge">96.0%</strong><small id="sl-vol-badge">Lucky Reels · Medium volatility</small></div>
+            <div class="fact"><span>Skill factor</span><strong>None</strong><small>Stake size does not change RTP</small></div>
+          </div>
+        </div>
+
+        <div class="lab-grid lab-grid-wide">
+          <div class="panel table-panel slot-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">Demo reels</span>
+                <h2>Spin the machine</h2>
+              </div>
+              <button class="btn btn-small btn-ghost" id="sl-reset" type="button">Reset credits</button>
+            </div>
+
+            <div class="machine-tabs" role="tablist" aria-label="Choose a slot machine">
+              <button type="button" class="machine-tab" role="tab" aria-selected="false" data-machine="cherry">
+                <span class="machine-name">Cherry Club</span><span class="machine-meta">90.0% RTP · Low volatility</span>
+              </button>
+              <button type="button" class="machine-tab active" role="tab" aria-selected="true" data-machine="lucky">
+                <span class="machine-name">Lucky Reels</span><span class="machine-meta">96.0% RTP · Medium volatility</span>
+              </button>
+              <button type="button" class="machine-tab" role="tab" aria-selected="false" data-machine="vault">
+                <span class="machine-name">Jackpot Vault</span><span class="machine-meta">94.5% RTP · High volatility</span>
+              </button>
+            </div>
+
+            <div class="slot-cabinet">
+              <div class="cabinet-top">
+                <span class="cabinet-brand" id="sl-cabinet-name">LUCKY REELS</span>
+                <span class="cabinet-light" aria-hidden="true"></span>
+                <span class="cabinet-rtp" id="sl-rtp-inline">RTP 96.0%</span>
+              </div>
+              <div class="reels" id="sl-reels">
+                <div class="reel"><span class="reel-symbol" data-reel="0">🍒</span></div>
+                <div class="reel"><span class="reel-symbol" data-reel="1">🔔</span></div>
+                <div class="reel"><span class="reel-symbol" data-reel="2">💎</span></div>
+              </div>
+              <div class="payline" aria-hidden="true"></div>
+              <div class="win-banner" id="sl-win-banner" aria-live="polite">Pick a stake and pull the lever</div>
+              <div class="cabinet-bottom">
+                <div class="slot-stat"><span>Credits</span><strong id="sl-balance">$100</strong></div>
+                <div class="slot-stat"><span>Session P/L</span><strong id="sl-pnl">$0</strong></div>
+                <div class="slot-stat"><span>Spins</span><strong id="sl-spins">0</strong></div>
+                <div class="slot-stat"><span>Actual RTP</span><strong id="sl-actual-rtp">—</strong></div>
+              </div>
+            </div>
+
+            <div class="slot-controls">
+              <div class="field">
+                <span>Stake per spin</span>
+                <div class="chip-options" id="sl-stakes" role="group" aria-label="Stake per spin">
+                  <button type="button" class="chip-option active" data-stake="1">$1</button>
+                  <button type="button" class="chip-option" data-stake="2">$2</button>
+                  <button type="button" class="chip-option" data-stake="5">$5</button>
+                </div>
+              </div>
+              <div class="slot-buttons">
+                <button class="btn btn-gold" id="sl-spin" type="button">Spin once</button>
+                <button class="btn btn-ghost" id="sl-auto" type="button">Run 100 spins</button>
+              </div>
+            </div>
+
+            <div class="slot-chart-wrap">
+              <div class="chart-head"><span>Session balance</span><span class="tiny-note" id="sl-chart-note">Each spin adds one point</span></div>
+              <div id="sl-chart"></div>
+            </div>
+          </div>
+
+          <aside class="panel side-panel">
+            <div class="panel-top">
+              <div>
+                <span class="panel-kicker">The honest truth</span>
+                <h2>You cannot out-play a slot.</h2>
+              </div>
+            </div>
+            <p class="panel-copy">There is no decision that changes the return. The only real choices are which machine, what stake, and when to stop. RTP tells you the long-run average; volatility tells you how bumpy the path is.</p>
+
+            <div class="paytable" id="sl-paytable"></div>
+
+            <div class="note-card">
+              <strong>RTP is not a promise for tonight</strong>
+              <p>A 96% RTP machine keeps 4% on average over millions of spins. One session can land far above or below that. That is variance, not a hot streak.</p>
+            </div>
+
+            <div class="audit-box">
+              <div class="audit-head">
+                <div>
+                  <span class="panel-kicker">Long-run audit</span>
+                  <h3>1,000 players. 1,000 spins each.</h3>
+                </div>
+              </div>
+              <p>Each player starts with $100 and plays up to 1,000 spins at $1. See how many finish ahead.</p>
+              <button class="btn btn-gold btn-wide" id="sl-audit" type="button">Run the audit</button>
+              <div id="sl-audit-results" class="audit-results" aria-live="polite"></div>
+            </div>
+
+            <div class="note-card note-quiet">
+              <strong>Demo reels are not a real machine</strong>
+              <p>Each machine uses the payout table shown above. Reel symbols are matched to the payout tier, so the animation and the math agree.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/overview" aria-label="Edge Lab home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+          <span class="brand-name">EDGE<span>/</span>LAB</span>
+        </a>
+        <p>Casino math you can use. Built for education, not for bets.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Important</strong>
+        <p>No real-money gambling is offered here. No strategy, system or app can guarantee a win. Every negative-expectation game loses money over time.</p>
+      </div>
+      <div class="footer-col">
+        <strong>If gambling stops being fun</strong>
+        <p>US National Problem Gambling Helpline: call or text <a href="tel:18004262537">1-800-GAMBLER</a>.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Edge Lab · Educational simulator</span>
+      <span>Play with a limit. Never chase a loss.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
